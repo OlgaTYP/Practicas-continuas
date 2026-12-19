@@ -22,3 +22,18 @@ jobs:
 
       - name: Check AWS identity
         run: aws sts get-caller-identity
+
+      # Actividad 2: capa de red
+      - name: Deploy to AWS CloudFormation
+        uses: aws-actions/aws-cloudformation-github-deploy@v2
+        with:
+          name: MyStack
+          template: lab-network.yaml
+
+      # Actividad adicional: capa de aplicación
+      - name: Deploy application stack
+        uses: aws-actions/aws-cloudformation-github-deploy@v2
+        with:
+          name: MyAppStack
+          template: lab-application.yaml
+          parameter-overrides: NetworkStackName=MyStack
